@@ -2,19 +2,21 @@
 from singer import get_logger, utils
 
 from tap_argocd.discover import discover
+from tap_argocd.nango import resolve_config
 from tap_argocd.sync import sync
 
-REQUIRED_CONFIG_KEYS = ["base_url", "token", "start_date"]
+REQUIRED_CONFIG_KEYS = ["start_date"]
 LOGGER = get_logger()
 
 
 @utils.handle_top_exception(LOGGER)
 def main():
     args = utils.parse_args(REQUIRED_CONFIG_KEYS)
+    config = resolve_config(args.config)
     if args.discover:
-        discover(args.config).dump()
+        discover(config).dump()
     else:
-        sync(args.config, args.state, args.catalog or discover(args.config))
+        sync(config, args.state, args.catalog or discover(config))
 
 
 if __name__ == "__main__":

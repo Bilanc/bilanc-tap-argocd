@@ -39,6 +39,10 @@ The tap merges the two into one row per operation, keyed on `<app uid>:<operatio
 
 `projects`, `selector`, `verify_ssl` and `request_timeout` are optional.
 
+### Through Nango
+
+Instead of `token`, pass `nango_secret_key` and `nango_connection_id` (and optionally `nango_provider_config_key`, default `argo-cd`). The tap reads the API key from the Nango connection, and uses its `hostname` as `base_url` when `base_url` isn't set.
+
 To create a read-only token, add a local account with the `apiKey` capability in `argocd-cm`:
 
 ```yaml
